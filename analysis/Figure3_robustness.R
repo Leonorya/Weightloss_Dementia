@@ -111,6 +111,16 @@ for (outcome in names(OUTCOME_COHORTS)) {
     subgroups[[length(subgroups) + 1]] <- data.table(outcome = outcome, subgroup = g, level = "P for interaction",
       p = d1_test(pooled_sub, c("wc3", g), c("wc3", g, paste0("wc3:", g))))
   }
+  # AD in participants younger than 65 years (few events): Firth-penalized Cox models in each cohort with >=1 event,
+  # combined by random-effects meta-analysis
+  if (outcome == "AD") {
+    young <- lapply(per_cohort, function(imps) lapply(imps, function(d) d[age_landmark < 65]))
+    young <- Filter(function(imps) sum(imps[[1]]$event) > 0, young)
+    rows <- rbind_list(lapply(names(young), function(k) fit_firth(young[[k]], COVARIATES[[k]], "wc3")))
+    firth_young <- exp_ci(cbind(outcome = outcome, subgroup = "age_group", level = "FALSE", meta_pool(rows)))
+    subgroups <- c(Filter(function(x) !(x$outcome[1] == "AD" && x$subgroup[1] == "age_group" && x$level[1] == "FALSE"),
+                          subgroups), list(firth_young))
+  }
 }
 
 # ---------------- Part 6: region, subgroup meta-analysis of cohort-specific estimates (dementia) ----------------
