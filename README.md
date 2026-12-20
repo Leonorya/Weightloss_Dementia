@@ -21,10 +21,11 @@ Analyses were performed in R 4.3.1. Packages used by the scripts:
 
 - UK Biobank data are available to approved researchers through the UK Biobank Access Management System
   (https://www.ukbiobank.ac.uk); this study used application 101169.
-- HRS (https://hrs.isr.umich.edu), ELSA (https://www.elsa-project.ac.uk), SHARE (https://share-eric.eu) and CHARLS
-  (https://charls.pku.edu.cn) data are available after registration with each study.
-- Access to data of the Singapore Chinese Health Study and of the two ERD studies is described in the Data
-  availability statement of the article.
+- HRS (https://hrs.isr.umich.edu), SHARE (https://share-eric.eu) and CHARLS (https://charls.pku.edu.cn) data are
+  available to registered users from the study websites. ELSA data are available from the UK Data Service
+  (https://ukdataservice.ac.uk).
+- Data from the Singapore Chinese Health Study and the two ERD studies are available from the corresponding authors
+  upon reasonable request and with approval from the study investigators.
 
 The scripts expect the following harmonized files under `data/`:
 
